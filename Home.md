@@ -1,0 +1,1 @@
+CoCo (COmbined deduction and abduCtiOn logic reasoner) is a cognitive architecture that synthesizes automated planning and rule-based systems, to effectively apply IoT, robotic and smart cities technologies in real world environments.
