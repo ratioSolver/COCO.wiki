@@ -1,6 +1,6 @@
-# Knowledge Definition
-
 In order to operate effectively, CoCo requires specific information that defines the types of objects it manages, the format of the data produced, the reactive rules that allow the system to respond to environmental changes, and the deliberative rules that enable CoCo to generate plans over time.
+
+# Types
 
 The CoCo server allows for the definition of this knowledge through REST services. In particular, a `POST` request to the `/type` endpoint enables the creation of new object types. The body of the request should contain a JSON structure that includes the following information:
 
@@ -57,4 +57,29 @@ There are two categories of properties in CoCo: _static_ and _dynamic_.
 *Dynamic properties*: These are properties that can change over time. Changes to dynamic properties are stored in a database so that they can be retrieved and analyzed later. For example, you might visualize changes in dynamic properties over time using graphs or reports.
 
 This flexible property system allows you to model diverse data structures and object behaviors within the CoCo environment, ensuring that you can manage both constant and evolving data with ease.
+
+# Objects
+
+Once types are defined, objects can be created as instances of those types. To define an object, you will need the ID of the type and the values for its static properties. The CoCo server allows object creation through a `POST` request to the `/item` endpoint. The request body should contain a JSON structure that includes the type ID and the static properties of the new object.
+
+For example, the following request creates a new user, assuming the ID of the previously defined `User` type is `user_type_id`:
+
+```json
+{
+  "type": "user_type_id",
+  "properties": {
+    "name": "Alice"
+  }
+}
+```
+
+## Retrieving Objects
+
+You can retrieve all objects by sending a `GET` request to the `/items` endpoint. Additionally, you can filter the retrieved objects by specifying the type:
+
+To filter by ID, use `/items?type_id=<ID>`, where `<ID>` is the type's ID.
+To filter by name, use `/items?type_name=<name>`, where `<name>` is the name of the type.
+For instance, a `GET` request to `/items?type_name=User` will return all instances of the `User` type.
+
+This system allows for easy creation and retrieval of objects based on their types, providing a flexible way to manage different entities within the CoCo environment.
 
