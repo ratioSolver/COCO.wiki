@@ -70,3 +70,28 @@ http://localhost:8080
 ```
 
 If everything is set up correctly, you should be able to interact with the CoCo server through your browser.
+
+# System Configuration
+
+The `compose.yaml` file maps port `8080` on the CoCo server to port `8080` on the host machine. If port `8080` is already in use on your host machine, or if you'd prefer to expose the service on a different port, you can easily modify the service configuration in the `compose.yaml` file.
+
+To do this, update the coco service configuration by changing the `8080:8080` mapping to `<desired-port>:8080`, where `<desired-port>` is the new port number you want to use on your host machine.
+
+For example, if you want to use port 9090 on the host machine, you would modify the configuration like this:
+
+```yaml
+ports:
+  - "9090:8080"
+```
+
+After making this change, the CoCo server will be accessible on `http://localhost:9090` instead of `http://localhost:8080`.
+
+Make sure to restart your Docker containers for the changes to take effect:
+
+```bash
+docker compose down
+docker compose up
+```
+
+This will ensure that the updated port mapping is applied correctly.
+
