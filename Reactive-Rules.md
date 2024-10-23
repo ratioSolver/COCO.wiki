@@ -1,49 +1,4 @@
-# Reactive Rules
-
 Reactive rules allow CoCo to dynamically respond to changes in items. These rules are defined using the [CLIPS](https://www.clipsrules.net) language. CoCo generates facts that represent types, items, and their static and dynamic properties. It is then possible to define rules such that when these facts match the conditions specified in the rules, the rules are triggered.
-
-## Facts Representation
-
-For each type, CoCo creates a fact in the form of `(type id name description)`, which indicates the type's ID, name, and description. Additionally, inheritance relationships between types are modeled with facts like `(is_a type_id parent_id)`, which specify a subtype and its parent type.
-
-For each item, CoCo creates a fact in the form of `(item id)`, representing the item's ID. There is also a set of facts `(is_instance_of item_id type_id)` that link each item to its corresponding type, showing the item ID and its type ID.
-
-### Properties Facts
-
-The fact names for properties depend on the type of the item, the name of the property, and whether it is static or dynamic. For static properties, the fact is named `<Type>_<Property>`, while for dynamic properties, it is named `<Type>_has_<Property>`. Here:
-
-`<Type>` is the name of the item type.
-`<Property>` is the name of the property.
-These facts include:
-
-`item_id`: Indicates the ID of the item that has the property.
-A slot named after the property, indicating its value.
-
-For dynamic properties, an additional `timestamp` slot records when the property was last updated.
-
-For example, a fact like `User_name` could be used to store user names. The fact `(User_name (item_id alice_id) (name "Alice"))` indicates that the user with ID `alice_id` has the name `"Alice"`.
-
-## Defining Reactive Rules
-
-The CoCo server allows the definition of new reactive rules via `POST` requests to the `/reactive_rules` endpoint. The request body must contain a JSON structure that includes the rule's name and its definition written in the CLIPS language.
-
-For example, the following request defines a rule that is triggered every time an rPPG sensor, associated with a kit and a user, produces new data:
-
-```json
-{
-  "name": "rppg_rule",
-  "content":
-  "(defrule rppg_rule
-    (rPPG_has_HR (item_id ?rppg) (HR ?hr) (timestamp ?timestamp))
-    (rPPG_has_BR (item_id ?rppg) (BR ?br) (timestamp ?timestamp))
-    (rPPG_has_SpO2 (item_id ?rppg) (SpO2 ?spo2) (timestamp ?timestamp))
-    (rPPG_has_user (item_id ?rppg) (user ?user))
-    =>
-    (add_data ?user (create$ HR BR SpO2) (create$ ?hr ?br ?spo2) ?timestamp))"
-}
-```
-
-This rule listens for heart rate (`HR`), breathing rate (`BR`), and oxygen saturation (`SpO2`) data from an `rPPG` sensor, associates it with a user, and then adds the data to the user's record with a timestamp.
 
 ## Extending CLIPS in CoCo
 
