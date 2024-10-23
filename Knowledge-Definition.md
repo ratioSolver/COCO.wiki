@@ -1,8 +1,8 @@
-In order to operate effectively, CoCo requires specific information that defines the types of objects it manages, the format of the data produced, the reactive rules that allow the system to respond to environmental changes, and the deliberative rules that enable CoCo to generate plans over time.
+In order to operate effectively, CoCo requires specific information that defines the types of items it manages, the format of the data produced, the reactive rules that allow the system to respond to environmental changes, and the deliberative rules that enable CoCo to generate plans over time.
 
 # Types
 
-The CoCo server allows for the definition of this knowledge through REST services. In particular, a `POST` request to the `/type` endpoint enables the creation of new object types. The body of the request should contain a JSON structure that includes the following information:
+The CoCo server allows for the definition of this knowledge through REST services. In particular, a `POST` request to the `/type` endpoint enables the creation of new item types. The body of the request should contain a JSON structure that includes the following information:
 
  - `name`: The name of the type.
  - `description` (optional): A description of the type.
@@ -45,7 +45,7 @@ The available property types include:
  - `float`: A floating-point numerical data type. Similar to integers, you can specify a minimum (`min`) and maximum (`max`) value.
  - `string`: A text data type that can hold any sequence of characters.
  - `symbol`: A symbolic data type that can take on a predefined value (e.g., `High`, `Medium`, or `Low`). You can define an allowed set of values through the `values` field, which accepts an array of options. Additionally, using the `multiple` field (a boolean), you can indicate whether the property can hold multiple values simultaneously.
- - `item`: A data type that can reference an object defined in the CoCo environment. You can restrict the type of object allowed by specifying its `type_id` (the ID of the type). Similarly, the `multiple` field (a boolean) can indicate whether multiple values are allowed.
+ - `item`: A data type that can reference an item defined in the CoCo environment. You can restrict the type of item allowed by specifying its `type_id` (the ID of the type). Similarly, the `multiple` field (a boolean) can indicate whether multiple values are allowed.
  - `json`: A complex data type that can hold a JSON object. You can enforce a specific data structure by providing a schema via the `schema` field.
 
 ### Static and Dynamic Properties
@@ -56,11 +56,11 @@ There are two categories of properties in CoCo: _static_ and _dynamic_.
 
 *Dynamic properties*: These are properties that can change over time. Changes to dynamic properties are stored in a database so that they can be retrieved and analyzed later. For example, you might visualize changes in dynamic properties over time using graphs or reports.
 
-This flexible property system allows you to model diverse data structures and object behaviors within the CoCo environment, ensuring that you can manage both constant and evolving data with ease.
+This flexible property system allows you to model diverse data structures and item behaviors within the CoCo environment, ensuring that you can manage both constant and evolving data with ease.
 
-# Objects
+# Items
 
-Once types are defined, objects can be created as instances of those types. To define an object, you will need the ID of the type and the values for its static properties. The CoCo server allows object creation through a `POST` request to the `/item` endpoint. The request body should contain a JSON structure that includes the type ID and the static properties of the new object.
+Once types are defined, items can be created as instances of those types. To define an item, you will need the ID of the type and the values for its static properties. The CoCo server allows item creation through a `POST` request to the `/item` endpoint. The request body should contain a JSON structure that includes the type ID and the static properties of the new item.
 
 For example, the following request creates a new user, assuming the ID of the previously defined `User` type is `user_type_id`:
 
@@ -73,35 +73,35 @@ For example, the following request creates a new user, assuming the ID of the pr
 }
 ```
 
-## Retrieving Objects
+## Retrieving Item
 
-You can retrieve all objects by sending a `GET` request to the `/items` endpoint. Additionally, you can filter the retrieved objects by specifying the type:
+You can retrieve all items by sending a `GET` request to the `/items` endpoint. Additionally, you can filter the retrieved items by specifying the type:
 
 To filter by ID, use `/items?type_id=<ID>`, where `<ID>` is the type's ID.
 To filter by name, use `/items?type_name=<name>`, where `<name>` is the name of the type.
 For instance, a `GET` request to `/items?type_name=User` will return all instances of the `User` type.
 
-This system allows for easy creation and retrieval of objects based on their types, providing a flexible way to manage different entities within the CoCo environment.
+This system allows for easy creation and retrieval of items based on their types, providing a flexible way to manage different entities within the CoCo environment.
 
 # Reactive Rules
 
-Reactive rules allow CoCo to dynamically respond to changes in objects. These rules are defined using the [CLIPS](https://www.clipsrules.net) language. CoCo generates facts that represent types, objects, and their static and dynamic properties. It is then possible to define rules such that when these facts match the conditions specified in the rules, the rules are triggered.
+Reactive rules allow CoCo to dynamically respond to changes in items. These rules are defined using the [CLIPS](https://www.clipsrules.net) language. CoCo generates facts that represent types, items, and their static and dynamic properties. It is then possible to define rules such that when these facts match the conditions specified in the rules, the rules are triggered.
 
 ## Facts Representation
 
 For each type, CoCo creates a fact in the form of `(type id name description)`, which indicates the type's ID, name, and description. Additionally, inheritance relationships between types are modeled with facts like `(is_a type_id parent_id)`, which specify a subtype and its parent type.
 
-For each object, CoCo creates a fact in the form of `(item id)`, representing the object's ID. There is also a set of facts `(is_instance_of item_id type_id)` that link each object to its corresponding type, showing the object ID and its type ID.
+For each item, CoCo creates a fact in the form of `(item id)`, representing the item's ID. There is also a set of facts `(is_instance_of item_id type_id)` that link each item to its corresponding type, showing the item ID and its type ID.
 
 ### Properties Facts
 
-The fact names for properties depend on the type of the object, the name of the property, and whether it is static or dynamic. For static properties, the fact is named `<Type>_<Property>`, while for dynamic properties, it is named `<Type>_has_<Property>`. Here:
+The fact names for properties depend on the type of the item, the name of the property, and whether it is static or dynamic. For static properties, the fact is named `<Type>_<Property>`, while for dynamic properties, it is named `<Type>_has_<Property>`. Here:
 
-`<Type>` is the name of the object type.
+`<Type>` is the name of the item type.
 `<Property>` is the name of the property.
 These facts include:
 
-`item_id`: Indicates the ID of the object that has the property.
+`item_id`: Indicates the ID of the item that has the property.
 A slot named after the property, indicating its value.
 
 For dynamic properties, an additional `timestamp` slot records when the property was last updated.
@@ -136,9 +136,9 @@ CoCo extends the CLIPS language by introducing custom functions that can be invo
 
 ### The `add_data` Function
 
-The `add_data` function updates an object's dynamic properties with new values. It takes the following parameters:
+The `add_data` function updates an item's dynamic properties with new values. It takes the following parameters:
 
- - Object ID: The ID of the object to which data is being added.
+ - Item ID: The ID of the item to which data is being added.
  - Multislot of property names: A multislot that holds the names of the dynamic properties being updated.
  - Multislot of property values: The new values for the dynamic properties.
  - Timestamp (optional): The timestamp of when the update is made.
