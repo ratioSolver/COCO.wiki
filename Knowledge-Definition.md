@@ -73,7 +73,7 @@ For example, the following request creates a new user, assuming the ID of the pr
 }
 ```
 
-## Retrieving Item
+## Retrieving Items
 
 You can retrieve all items by sending a `GET` request to the `/items` endpoint. Additionally, you can filter the retrieved items by specifying the type:
 
