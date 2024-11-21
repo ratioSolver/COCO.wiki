@@ -92,7 +92,7 @@ As a result, CoCo creates a fact of type `solver`, with fields such as:
 
 `id`: The ID of the new solver.
 `purpose`: The solver's goal.
-`state`: The current state of the solver, which can be one of the following: `Reasoning`, `Idle`, `Adapting`, `Executing`, `Finished`, `Failed`
+`state`: The current state of the solver, which can be one of the following: `reasoning`, `idle`, `adapting`, `executing`, `finished`, `failed`
 
 Reactive rules can respond to this fact based on the current environment's state.
 
@@ -105,11 +105,11 @@ This function, designed for simpler cases, also creates a new solver and returns
 
 ## Starting Execution: `start_execution`
 
-Once a solution is found, the solver moves from the `Reasoning` state to the `Idle` state. At this point, the solution can be executed by invoking the `start_execution` function with the solver's ID. This can be included in a rule like the following:
+Once a solution is found, the solver moves from the `reasoning` state to the `idle` state. At this point, the solution can be executed by invoking the `start_execution` function with the solver's ID. This can be included in a rule like the following:
 
 ```clips
 (defrule start_execution 
-  (solver (id ?id) (state Idle)) 
+  (solver (id ?id) (state idle)) 
   => 
   (start_execution ?id))
 ```
