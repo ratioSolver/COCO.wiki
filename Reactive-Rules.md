@@ -83,7 +83,7 @@ The `compute_response` function is a convenient way to handle user input and gen
 
 `new_solver_rules`
 
-This function creates a new solver for solving deliberative tasks. It takes two parameters:
+This function creates a new solver for solving deliberative tasks and returns the ID of the newly created solver. It takes two parameters:
 
  - Purpose: A symbolic field that indicates the goal of creating the solver.
  - Deliberative rule names: A string multifield containing the names of deliberative rules to be used in solving the problem.
@@ -98,7 +98,7 @@ Reactive rules can respond to this fact based on the current environment's state
 
 `new_solver_script`
 
-For simpler cases, CoCo provides the new_solver_script function. It takes:
+This function, designed for simpler cases, also creates a new solver and returns the ID of the newly created solver. It takes:
 
  - Purpose: A symbolic field indicating the solver's goal.
  - RiDDLe script: A RiDDLe script defining the deliberative problem to solve.
@@ -181,8 +181,8 @@ CoCo will then generate a new solution excluding the failed activities.
 
 To introduce new goals, CoCo provides two functions:
 
- - `adapt_solver_rules`: Requires the solver's ID and a multifield of deliberative rule names.
- - `adapt_solver_script`: Requires the solver's ID and a RiDDLe script.
+ - `adapt_rules`: Requires the solver's ID and a multifield of deliberative rule names.
+ - `adapt_script`: Requires the solver's ID and a RiDDLe script.
 
 ## Destroying a Solver: `delete_solver`
 
